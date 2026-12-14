@@ -1,19 +1,20 @@
 /* ═══════════════════════════════════════
    GUADAL OPEN SOURCE — styles.css
+   Tema cósmico: materia oscura, energía oscura, agujeros negros
    ═══════════════════════════════════════ */
 
 :root {
-  --ink:        #080d16;
-  --ink-soft:   #0d1420;
+  --ink:        #06040D;
+  --ink-soft:   #0B0716;
   --navy:       #0F2340;
-  --blue:       #2E6DA4;
-  --teal:       #1D9E75;
-  --teal-mid:   #0F6E56;
-  --teal-light: #5DCAA5;
-  --sky:        #85B7EB;
+  --purple:     #6B4FA0;
+  --purple-deep:#2E1A5E;
+  --gold:       #C9A84C;
+  --gold-light: #E8D48B;
+  --violet:     #B8A0D8;
   --cream:      #F2EDE4;
-  --muted:      #8BA8C2;
-  --rule:       rgba(46,109,164,.14);
+  --muted:      #8B7FA8;
+  --rule:       rgba(107,79,160,.16);
 
   --serif: 'Cormorant Garamond', Georgia, serif;
   --mono:  'DM Mono', monospace;
@@ -56,21 +57,8 @@ body::after {
   position: fixed;
   inset: 0;
   z-index: 0;
-  opacity: .10;
+  opacity: .12;
   pointer-events: none;
-}
-
-/* ── PARALLAX LOGO FONDO ── */
-#bg-logo {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: min(900px, 90vw);
-  opacity: .055;
-  pointer-events: none;
-  z-index: 1;
-  will-change: transform;
 }
 
 /* ══════════════════════════════
@@ -87,7 +75,7 @@ body::after {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: rgba(8,13,22,.82);
+  background: rgba(6,4,13,.82);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--rule);
@@ -95,7 +83,7 @@ body::after {
 }
 
 .navbar.scrolled {
-  background: rgba(8,13,22,.96);
+  background: rgba(6,4,13,.96);
   height: 80px;
 }
 
@@ -152,7 +140,7 @@ body::after {
   position: absolute;
   bottom: -3px; left: 0;
   width: 0; height: 1px;
-  background: var(--teal-light);
+  background: var(--gold-light);
   transition: width .3s var(--ease);
 }
 .navbar__link:hover { color: var(--cream); }
@@ -163,15 +151,15 @@ body::after {
   font-size: .65rem;
   letter-spacing: .14em;
   text-transform: uppercase;
-  color: var(--teal-light);
-  border: 1px solid rgba(93,202,165,.35);
+  color: var(--gold-light);
+  border: 1px solid rgba(201,168,76,.35);
   padding: .55rem 1.3rem;
   cursor: pointer;
   transition: all .25s;
 }
 .navbar__cta:hover {
-  background: rgba(93,202,165,.1);
-  border-color: var(--teal-light);
+  background: rgba(201,168,76,.1);
+  border-color: var(--gold-light);
 }
 
 /* ── BARRA LATERAL ── */
@@ -223,7 +211,7 @@ body::after {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding-top: 80px; /* altura del navbar */
+  padding-top: 80px;
   position: relative;
 }
 
@@ -232,7 +220,7 @@ body::after {
   font-size: .62rem;
   letter-spacing: .28em;
   text-transform: uppercase;
-  color: var(--teal-light);
+  color: var(--gold-light);
   margin-bottom: 2.5rem;
   display: flex;
   align-items: center;
@@ -246,7 +234,7 @@ body::after {
   content: '';
   width: 28px;
   height: 1px;
-  background: var(--teal-light);
+  background: var(--gold-light);
   opacity: .4;
 }
 
@@ -263,7 +251,7 @@ body::after {
 }
 .hero__title em {
   font-style: italic;
-  color: var(--teal-light);
+  color: var(--gold-light);
 }
 
 .hero__desc {
@@ -299,7 +287,7 @@ body::after {
   transition: all .25s var(--ease);
 }
 .btn--primary {
-  background: var(--teal-light);
+  background: var(--gold-light);
   color: var(--ink);
   padding: .85rem 1.9rem;
 }
@@ -307,7 +295,7 @@ body::after {
 
 .btn--ghost {
   color: var(--muted);
-  border-bottom: 1px solid rgba(94,122,148,.35);
+  border-bottom: 1px solid rgba(139,127,168,.35);
   padding-bottom: .1rem;
 }
 .btn--ghost:hover { color: var(--cream); border-color: var(--cream); }
@@ -330,7 +318,7 @@ body::after {
 .hero__scroll-line {
   width: 1px;
   height: 44px;
-  background: linear-gradient(to bottom, var(--teal-light), transparent);
+  background: linear-gradient(to bottom, var(--gold-light), transparent);
   animation: scrollPulse 2s 1.5s infinite;
 }
 .hero__scroll-label {
@@ -368,7 +356,7 @@ body::after {
   font-size: .58rem;
   letter-spacing: .22em;
   text-transform: uppercase;
-  color: var(--teal-light);
+  color: var(--gold-light);
   margin-bottom: .8rem;
 }
 .section__title {
@@ -426,7 +414,7 @@ body::after {
   position: absolute;
   top: 0; left: 0;
   width: 100%; height: 2px;
-  background: var(--teal-light);
+  background: var(--gold-light);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform .4s var(--ease);
@@ -443,7 +431,7 @@ body::after {
 .ambito-card__icon {
   width: 30px; height: 30px;
   margin-bottom: 1.2rem;
-  color: var(--teal-light);
+  color: var(--gold-light);
 }
 .ambito-card__title {
   font-family: var(--serif);
@@ -483,7 +471,7 @@ body::after {
   position: absolute;
   left: 0; top: 0;
   width: 2px; height: 100%;
-  background: var(--teal);
+  background: var(--purple);
   transform: scaleY(0);
   transform-origin: top;
   transition: transform .35s var(--ease);
@@ -494,7 +482,7 @@ body::after {
   font-family: var(--mono);
   font-size: .55rem;
   letter-spacing: .2em;
-  color: var(--teal-light);
+  color: var(--gold-light);
   margin-bottom: 1rem;
   display: flex;
   align-items: center;
@@ -506,9 +494,9 @@ body::after {
   padding: .18rem .5rem;
   border: 1px solid;
 }
-.status--active   { color: var(--teal-light); border-color: rgba(93,202,165,.3); }
-.status--planned  { color: var(--muted);       border-color: rgba(94,122,148,.25); }
-.status--research { color: var(--sky);         border-color: rgba(133,183,235,.25); }
+.status--active   { color: var(--gold-light); border-color: rgba(201,168,76,.3); }
+.status--planned  { color: var(--muted);       border-color: rgba(139,127,168,.25); }
+.status--research { color: var(--violet);      border-color: rgba(184,160,216,.25); }
 .project-card__title {
   font-family: var(--serif);
   font-size: 1.15rem;
@@ -548,23 +536,7 @@ body::after {
   letter-spacing: -.015em;
   margin-bottom: 2rem;
 }
-.about__title em { font-style: italic; color: var(--teal-light); }
-.nodos { display: flex; flex-direction: column; gap: .7rem; margin-top: 2rem; }
-.nodo {
-  font-family: var(--mono);
-  font-size: .6rem;
-  letter-spacing: .12em;
-  color: var(--muted);
-  display: flex;
-  align-items: center;
-  gap: .7rem;
-}
-.nodo__dot {
-  width: 5px; height: 5px;
-  border-radius: 50%;
-  background: var(--teal);
-  flex-shrink: 0;
-}
+.about__title em { font-style: italic; color: var(--gold-light); }
 .about__lead {
   font-family: var(--serif);
   font-size: 1.5rem;
@@ -592,7 +564,7 @@ body::after {
   font-size: .6rem;
   letter-spacing: .15em;
   text-transform: uppercase;
-  color: var(--teal-light);
+  color: var(--gold-light);
   margin-bottom: .5rem;
 }
 .valor__desc { font-size: .88rem; line-height: 1.75; color: var(--muted); }
@@ -608,7 +580,7 @@ body::after {
   font-size: .56rem;
   letter-spacing: .22em;
   text-transform: uppercase;
-  color: var(--teal-light);
+  color: var(--gold-light);
   margin-bottom: 1rem;
 }
 .post__title {
@@ -641,8 +613,8 @@ body::after {
   font-size: .6rem;
   letter-spacing: .13em;
   text-transform: uppercase;
-  color: var(--teal-light);
-  border-bottom: 1px solid rgba(93,202,165,.3);
+  color: var(--gold-light);
+  border-bottom: 1px solid rgba(201,168,76,.3);
   padding-bottom: .12rem;
   display: inline-flex;
   align-items: center;
@@ -662,13 +634,13 @@ body::after {
   position: relative;
   overflow: hidden;
 }
-.post__visual canvas { position: absolute; inset: 0; opacity: .25; }
+.post__visual canvas { position: absolute; inset: 0; opacity: .3; }
 .post__visual-label {
   font-family: var(--mono);
   font-size: .58rem;
   letter-spacing: .18em;
   text-transform: uppercase;
-  color: var(--teal-light);
+  color: var(--gold-light);
   z-index: 1;
 }
 .post__visual-sub {
@@ -702,7 +674,7 @@ body::after {
   letter-spacing: .1em;
   line-height: 1.9;
 }
-.footer__left strong { color: var(--sky); font-weight: 400; }
+.footer__left strong { color: var(--violet); font-weight: 400; }
 .footer__center { display: flex; justify-content: center; align-items: center; }
 .footer__center svg { width: 52px; height: 52px; opacity: .25; }
 .footer__links { display: flex; gap: 1.5rem; justify-content: flex-end; }
@@ -714,7 +686,7 @@ body::after {
   color: var(--muted);
   transition: color .2s;
 }
-.footer__links a:hover { color: var(--teal-light); }
+.footer__links a:hover { color: var(--gold-light); }
 
 /* ── ANIMACIONES ── */
 @keyframes fadeUp {

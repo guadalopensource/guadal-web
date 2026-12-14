@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Euclid DR1: visión general del primer data release — Guadal Open Source</title>
+  <meta name="description" content="El primer data release de la misión Euclid de la ESA: más de 2.000 deg² de cielo, un billón de objetos catalogados, 900M galaxias, 15.000 lentes gravitacionales y 60M quásares. arXiv:2611.16510." />
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Mono:wght@300;400&family=Instrument+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+  <style>
+    .article { position: relative; z-index: 2; max-width: 720px; margin: 0 auto; padding: 0 2.5rem; }
+    .article__header { padding: 8rem 0 4rem; border-bottom: 1px solid var(--rule); margin-bottom: 4rem; }
+    .article__back { font-family: 'DM Mono', monospace; font-size: .6rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); text-decoration: none; display: inline-flex; align-items: center; gap: .5rem; margin-bottom: 3rem; transition: color .2s; }
+    .article__back:hover { color: var(--gold-light); }
+    .article__eyebrow { font-family: 'DM Mono', monospace; font-size: .58rem; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .article__eyebrow span { color: var(--muted); }
+    .article__title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 300; line-height: 1.12; letter-spacing: -.02em; color: var(--cream); margin-bottom: 2rem; }
+    .article__lead { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 300; font-style: italic; line-height: 1.7; color: var(--cream); margin-bottom: 2rem; opacity: .85; }
+    .article__meta { display: flex; gap: 2rem; flex-wrap: wrap; font-family: 'DM Mono', monospace; font-size: .55rem; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); }
+    .article__body { padding-bottom: 6rem; }
+    .article__body h2 { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 400; color: var(--cream); line-height: 1.2; letter-spacing: -.01em; margin: 3.5rem 0 1.2rem; padding-bottom: .6rem; border-bottom: 1px solid var(--rule); }
+    .article__body h3 { font-family: 'DM Mono', monospace; font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-light); margin: 2.5rem 0 1rem; }
+    .article__body p { font-size: .95rem; line-height: 1.9; color: var(--muted); margin-bottom: 1.4rem; }
+    .article__body p strong { color: var(--cream); font-weight: 500; }
+    .article__body ul { margin: 1rem 0 1.5rem 1.5rem; list-style: none; }
+    .article__body ul li { font-size: .9rem; line-height: 1.8; color: var(--muted); margin-bottom: .5rem; padding-left: 1.2rem; position: relative; }
+    .article__body ul li::before { content: '—'; position: absolute; left: 0; color: var(--purple); font-size: .8rem; }
+    .data-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--rule); margin: 2.5rem 0; }
+    .data-item { padding: 1.8rem 1.5rem; border-right: 1px solid var(--rule); text-align: center; }
+    .data-item:last-child { border-right: none; }
+    .data-item__number { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 300; color: var(--cream); line-height: 1; margin-bottom: .4rem; letter-spacing: -.02em; }
+    .data-item__number em { font-style: normal; color: var(--gold-light); font-size: 1.5rem; }
+    .data-item__label { font-family: 'DM Mono', monospace; font-size: .55rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+    .pullquote { border-left: 3px solid var(--gold); padding: 1.5rem 2rem; margin: 2.5rem 0; background: rgba(201,168,76,.04); }
+    .pullquote p { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-style: italic; color: var(--cream) !important; line-height: 1.65; margin-bottom: .5rem !important; }
+    .pullquote cite { font-family: 'DM Mono', monospace; font-size: .55rem; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); }
+    .tech-note { background: rgba(107,79,160,.06); border: 1px solid var(--rule); padding: 1.5rem 2rem; margin: 2.5rem 0; font-family: 'DM Mono', monospace; font-size: .72rem; line-height: 1.8; color: var(--muted); }
+    .tech-note strong { color: var(--violet); font-weight: 400; }
+    .article__nav { border-top: 1px solid var(--rule); padding: 3rem 0; display: flex; justify-content: space-between; align-items: center; }
+    .article__nav-back { font-family: 'DM Mono', monospace; font-size: .62rem; letter-spacing: .13em; text-transform: uppercase; color: var(--muted); text-decoration: none; display: inline-flex; align-items: center; gap: .5rem; transition: color .2s; }
+    .article__nav-back:hover { color: var(--gold-light); }
+    .article__tag { font-family: 'DM Mono', monospace; font-size: .55rem; letter-spacing: .15em; text-transform: uppercase; color: var(--gold-light); border: 1px solid rgba(201,168,76,.3); padding: .3rem .7rem; }
+    @media (max-width: 600px) { .data-grid { grid-template-columns: 1fr; } .data-item { border-right: none; border-bottom: 1px solid var(--rule); } .data-item:last-child { border-bottom: none; } }
+  </style>
+</head>
+<body>
+<canvas id="wave-canvas"></canvas>
+<nav class="navbar" id="navbar">
+  <a href="../index.html" class="navbar__brand">
+    <svg width="72" height="72" viewBox="0 0 680 680" xmlns="http://www.w3.org/2000/svg">
+      <defs><radialGradient id="navGlow2" cx="50%" cy="42%" r="55%"><stop offset="0%" stop-color="#6B4FA0" stop-opacity="0.8"/><stop offset="100%" stop-color="#0F2340" stop-opacity="1"/></radialGradient></defs>
+      <rect x="140" y="40" width="400" height="400" rx="60" fill="url(#navGlow2)"/>
+      <circle cx="340" cy="255" r="38" fill="#0A0A14"/>
+      <circle cx="340" cy="255" r="40" fill="none" stroke="#C9A84C" stroke-width="2" opacity="0.8"/>
+      <ellipse cx="340" cy="255" rx="85" ry="22" fill="none" stroke="#C9A84C" stroke-width="1.2" opacity="0.5" transform="rotate(-18 340 255)"/>
+      <circle cx="340" cy="255" r="5" fill="#E8D48B"/>
+      <text font-family="Georgia,serif" font-size="52" font-weight="700" fill="white" text-anchor="middle" x="340" y="390" letter-spacing="6">GOS</text>
+    </svg>
+    <span class="navbar__brand-name">Guadal Open Source<small class="navbar__brand-sub">Málaga · Cosmos</small></span>
+  </a>
+  <div class="navbar__links">
+    <a href="../index.html#ambitos" class="navbar__link">Ámbitos</a>
+    <a href="../index.html#proyectos" class="navbar__link">Proyectos</a>
+    <a href="../index.html#sobre-nosotros" class="navbar__link">Nosotros</a>
+    <a href="../index.html#blog" class="navbar__link">Publicaciones</a>
+    <a href="https://github.com/guadalopensource" target="_blank" rel="noopener" class="navbar__cta">GitHub →</a>
+  </div>
+</nav>
+
+<div class="site">
+  <article class="article">
+    <header class="article__header">
+      <a href="../index.html#blog" class="article__back">← Volver a publicaciones</a>
+      <p class="article__eyebrow">Cosmología <span>·</span> Euclid DR1 <span>·</span> arXiv:2611.16510</p>
+      <h1 class="article__title">Euclid DR1: visión general del primer gran data release de la ESA</h1>
+      <p class="article__lead">Más de 2.000 grados cuadrados de cielo extragaláctico, un billón de objetos catalogados y la ventana más profunda jamás obtenida al universo oscuro. Esto es lo que contiene el Data Release 1 de Euclid.</p>
+      <div class="article__meta">
+        <span>Noviembre 2026</span>
+        <span>Euclid Collaboration · Aussel et al.</span>
+        <span>DR1-Foundation</span>
+      </div>
+    </header>
+
+    <div class="article__body">
+      <p>El 12 de noviembre de 2026, la Agencia Espacial Europea publicó el <strong>Data Release 1 (DR1)</strong> de la misión Euclid, el primer gran paquete de datos públicos de la misión. El subconjunto inicial, denominado <strong>DR1-Foundation</strong>, contiene imágenes, espectros y catálogos de campos de distinta profundidad que cubren más de <strong>2.000 deg²</strong> de cielo, recogidos durante aproximadamente un año de observaciones (primavera 2024 – primavera 2025).</p>
+
+      <div class="data-grid">
+        <div class="data-item"><div class="data-item__number">~1<em>·10⁹</em></div><div class="data-item__label">Objetos catalogados</div></div>
+        <div class="data-item"><div class="data-item__number">900<em>M</em></div><div class="data-item__label">Galaxias (PHZ_CLASS=2)</div></div>
+        <div class="data-item"><div class="data-item__number">2.000<em>+</em></div><div class="data-item__label">deg² de cielo (DR1-F)</div></div>
+      </div>
+
+      <h2>¿Qué es DR1-Foundation?</h2>
+      <p>DR1-Foundation es la primera parte del DR1 y agrupa los datos del <strong>Euclid Wide Survey</strong> (unos 1.900 deg² validados) y de los <strong>Euclid Deep Fields</strong> (77 deg²). Todos los datos fueron reprocesados con la configuración congelada del segmento de tierra (SGS), garantizando máxima homogeneidad. En junio de 2027 se añadirá la parte completa del DR1, que incluirá medidas de shear y productos de Nivel 3 para análisis cosmológicos.</p>
+
+      <h2>Los bloques principales del cielo</h2>
+      <p>El contenido del cielo en DR1 se concentra en dos grandes regiones irregulares del Euclid Wide Survey:</p>
+      <ul>
+        <li><strong>EWS-South</strong> — unos 1.600 deg² en el hemisferio sur galáctico.</li>
+        <li><strong>EWS-North</strong> — unos 500 deg² en el hemisferio norte galáctico.</li>
+        <li><strong>Euclid Deep Fields (EDS)</strong> — 77 deg² repartidos en tres campos profundos (South, North, Fornax), que han ganado profundidad considerable desde el Q1.</li>
+      </ul>
+
+      <div class="data-grid">
+        <div class="data-item"><div class="data-item__number">15.000<em>+</em></div><div class="data-item__label">Candidatos a lentes fuertes</div></div>
+        <div class="data-item"><div class="data-item__number">60<em>M</em></div><div class="data-item__label">Candidatos a quásares</div></div>
+        <div class="data-item"><div class="data-item__number">160<em>M</em></div><div class="data-item__label">Espectros (NISP)</div></div>
+      </div>
+
+      <h2>¿Por qué importa para la materia y energía oscura?</h2>
+      <p>Euclid fue diseñada para responder a las preguntas fundamentales sobre la <strong>naturaleza de la materia oscura y la energía oscura</strong> mapeando el cielo extragaláctico con una precisión sin precedentes. DR1 proporciona la base de datos sobre la que se construirán los análisis cosmológicos: la distribución 3D de galaxias, las medidas de lente gravitacional débil y fuerte, y los espectros que permiten estimar distancias (redshift) a cientos de millones de objetos.</p>
+
+      <div class="pullquote">
+        <p>"DR1-Foundation captura la luz de más de mil millones de objetos y comprende unos 13 meses de observaciones. En ese tiempo, el Euclid Wide Survey cubrió unos 1.900 grados cuadrados de cielo."</p>
+        <cite>— Euclid Collaboration, Aussel et al. 2026, arXiv:2611.16510</cite>
+      </div>
+
+      <h2>Acceso a los datos</h2>
+      <p>Todos los datos de DR1 son públicos y accesibles a través del <strong>Euclid Science Archive</strong> de la ESA (<a href="https://www.cosmos.esa.int/web/euclid/data-release-dr1" target="_blank" rel="noopener" style="color:var(--gold-light);">cosmos.esa.int/web/euclid/data-release-dr1</a>). La documentación completa corre a cargo de una serie de artículos científicos publicados junto con este overview, que describen el procesamiento y los productos de datos.</p>
+
+      <div class="tech-note">
+        <strong>Referencia:</strong> Euclid Collaboration: H. Aussel et al. 2026, "Euclid First Data Release 1 (DR1) — Data release overview", arXiv:2611.16510 [astro-ph.CO]. <strong>Licencia:</strong> CC BY 4.0.
+      </div>
+
+      <h2>Enlaces</h2>
+      <ul>
+        <li>Artículo original: <a href="https://arxiv.org/html/2611.16510v1" target="_blank" rel="noopener" style="color:var(--gold-light);">arxiv.org/html/2611.16510v1</a></li>
+        <li>Euclid DR1 en ESA COSMOS: <a href="https://www.cosmos.esa.int/web/euclid/data-release-dr1" target="_blank" rel="noopener" style="color:var(--gold-light);">cosmos.esa.int/web/euclid/data-release-dr1</a></li>
+        <li>Nuestro proyecto de exploración: <a href="https://github.com/guadalopensource/euclid-dr1-exploracion" target="_blank" rel="noopener" style="color:var(--gold-light);">github.com/guadalopensource/euclid-dr1-exploracion</a></li>
+      </ul>
+    </div>
+
+    <nav class="article__nav">
+      <a href="../index.html#blog" class="article__nav-back">← Todas las publicaciones</a>
+      <span class="article__tag">Euclid DR1 · Overview</span>
+    </nav>
+  </article>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__left"><strong>Guadal Open Source</strong><br>Málaga, Andalucía, España<br>Asociación en proceso de constitución<br>MIT · CC BY 4.0</div>
+      <div class="footer__center"></div>
+      <div class="footer__links">
+        <a href="https://github.com/guadalopensource" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:hola@guadalopensource.org">Email</a>
+        <a href="../index.html#sobre-nosotros">Licencia</a>
+      </div>
+    </div>
+  </footer>
+</div>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>
