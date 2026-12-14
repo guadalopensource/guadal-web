@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Guadal Open Source — Ingeniería de datos e IA para la sociedad</title>
-  <meta name="description" content="Plataforma open source de ingeniería de datos e IA al servicio de la sociedad. Medioambiente, educación y más. Todo el código y los datos son libres." />
+  <title>Guadal Open Source — Explorando el origen del universo</title>
+  <meta name="description" content="Asociación open source dedicada al conocimiento del origen del universo: materia oscura, energía oscura y agujeros negros. Exploramos los datos de la misión Euclid DR1 de la ESA. Código y datos libres." />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,20 +13,27 @@
 </head>
 <body>
 
-<!-- Ondas fondo -->
+<!-- Estrellas fondo -->
 <canvas id="wave-canvas"></canvas>
 
 <!-- Logo parallax fondo -->
 <svg id="bg-logo" viewBox="0 0 680 680" xmlns="http://www.w3.org/2000/svg">
-  <rect x="140" y="40" width="400" height="400" rx="60" fill="#0F2340"/>
-  <path d="M180 220 Q230 180 280 220 Q330 260 380 220 Q430 180 480 220" fill="none" stroke="#2E6DA4" stroke-width="14" stroke-linecap="round"/>
-  <path d="M180 260 Q230 220 280 260 Q330 300 380 260 Q430 220 480 260" fill="none" stroke="#2E6DA4" stroke-width="10" stroke-linecap="round" opacity="0.7"/>
-  <path d="M180 295 Q230 260 280 295 Q330 330 380 295 Q430 260 480 295" fill="none" stroke="#2E6DA4" stroke-width="7" stroke-linecap="round" opacity="0.4"/>
-  <circle cx="340" cy="168" r="22" fill="#0F6E56"/>
-  <circle cx="340" cy="168" r="10" fill="#1D9E75"/>
-  <path d="M322 168 L340 150 L358 168" fill="none" stroke="#9FE1CB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <text font-family="Georgia,serif" font-size="52" font-weight="700" fill="white" text-anchor="middle" x="340" y="390" letter-spacing="6">GOS</text>
-  <text font-family="Georgia,serif" font-size="13" fill="#85B7EB" text-anchor="middle" x="340" y="412" letter-spacing="2">GUADAL OPEN SOURCE</text>
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#6B4FA0" stop-opacity="0.6"/>
+      <stop offset="60%" stop-color="#2E1A5E" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#0F2340" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="340" cy="340" r="260" fill="url(#bgGlow)"/>
+  <circle cx="340" cy="340" r="60" fill="#0A0A14"/>
+  <circle cx="340" cy="340" r="62" fill="none" stroke="#C9A84C" stroke-width="1.5" opacity="0.7"/>
+  <circle cx="340" cy="340" r="75" fill="none" stroke="#6B4FA0" stroke-width="0.8" opacity="0.4"/>
+  <ellipse cx="340" cy="340" rx="160" ry="40" fill="none" stroke="#C9A84C" stroke-width="1" opacity="0.35" transform="rotate(-20 340 340)"/>
+  <ellipse cx="340" cy="340" rx="200" ry="55" fill="none" stroke="#6B4FA0" stroke-width="0.6" opacity="0.2" transform="rotate(-20 340 340)"/>
+  <circle cx="340" cy="340" r="8" fill="#E8D48B"/>
+  <text font-family="Georgia,serif" font-size="52" font-weight="700" fill="white" text-anchor="middle" x="340" y="540" letter-spacing="6">GOS</text>
+  <text font-family="Georgia,serif" font-size="13" fill="#B8A0D8" text-anchor="middle" x="340" y="562" letter-spacing="2">GUADAL OPEN SOURCE</text>
 </svg>
 
 <!-- Barra lateral -->
@@ -40,16 +47,22 @@
 <nav class="navbar" id="navbar">
   <a href="/" class="navbar__brand">
     <svg width="72" height="72" viewBox="0 0 680 680" xmlns="http://www.w3.org/2000/svg">
-      <rect x="140" y="40" width="400" height="400" rx="60" fill="#0F2340"/>
-      <path d="M180 220 Q230 180 280 220 Q330 260 380 220 Q430 180 480 220" fill="none" stroke="#2E6DA4" stroke-width="14" stroke-linecap="round"/>
-      <path d="M180 260 Q230 220 280 260 Q330 300 380 260 Q430 220 480 260" fill="none" stroke="#2E6DA4" stroke-width="10" stroke-linecap="round" opacity="0.7"/>
-      <circle cx="340" cy="168" r="22" fill="#0F6E56"/>
-      <circle cx="340" cy="168" r="10" fill="#1D9E75"/>
+      <defs>
+        <radialGradient id="navGlow" cx="50%" cy="42%" r="55%">
+          <stop offset="0%" stop-color="#6B4FA0" stop-opacity="0.8"/>
+          <stop offset="100%" stop-color="#0F2340" stop-opacity="1"/>
+        </radialGradient>
+      </defs>
+      <rect x="140" y="40" width="400" height="400" rx="60" fill="url(#navGlow)"/>
+      <circle cx="340" cy="255" r="38" fill="#0A0A14"/>
+      <circle cx="340" cy="255" r="40" fill="none" stroke="#C9A84C" stroke-width="2" opacity="0.8"/>
+      <ellipse cx="340" cy="255" rx="85" ry="22" fill="none" stroke="#C9A84C" stroke-width="1.2" opacity="0.5" transform="rotate(-18 340 255)"/>
+      <circle cx="340" cy="255" r="5" fill="#E8D48B"/>
       <text font-family="Georgia,serif" font-size="52" font-weight="700" fill="white" text-anchor="middle" x="340" y="390" letter-spacing="6">GOS</text>
     </svg>
     <span class="navbar__brand-name">
       Guadal Open Source
-      <small class="navbar__brand-sub">Málaga · Andalucía</small>
+      <small class="navbar__brand-sub">Málaga · Cosmos</small>
     </span>
   </a>
   <div class="navbar__links">
@@ -67,18 +80,18 @@
   <!-- HERO -->
   <section class="hero" id="inicio">
     <div class="container">
-      <p class="hero__eyebrow">Ingeniería de datos · IA · Sociedad</p>
+      <p class="hero__eyebrow">Cosmología · Euclid DR1 · Open Science</p>
       <h1 class="hero__title">
-        Datos e inteligencia<br>
-        artificial al servicio<br>
-        de lo que <em>importa</em>
+        El origen del<br>
+        universo, escrito<br>
+        en sus <em>sombras</em>
       </h1>
       <p class="hero__desc">
-        Guadal Open Source es una plataforma de ingeniería de datos e IA construida para la sociedad. Medioambiente, educación y más ámbitos por venir. Todo el código es abierto. Todos los datos son libres.
+        Guadal Open Source explora los datos abiertos de la misión Euclid de la ESA para contribuir al conocimiento de la materia oscura, la energía oscura y los agujeros negros. Todo el código es abierto. Todos los datos son libres.
       </p>
       <div class="hero__actions">
-        <a href="https://github.com/guadalopensource" target="_blank" rel="noopener" class="btn btn--primary">
-          Ver en GitHub
+        <a href="https://github.com/guadalopensource/euclid-dr1-exploracion" target="_blank" rel="noopener" class="btn btn--primary">
+          Explorar Euclid DR1
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
         </a>
         <a href="mailto:hola@guadalopensource.org" class="btn btn--ghost">
@@ -103,35 +116,40 @@
       </div>
       <div class="section__header">
         <div>
-          <p class="section__eyebrow">Dónde actuamos</p>
-          <h2 class="section__title">Una plataforma abierta<br>para múltiples dominios</h2>
+          <p class="section__eyebrow">Dónde miramos</p>
+          <h2 class="section__title">Los grandes misterios<br>del cosmos</h2>
         </div>
-        <div class="section__meta">Empezamos por donde<br>el impacto es más urgente</div>
+        <div class="section__meta">El 95% del universo<br>es invisible para nosotros</div>
       </div>
       <div class="ambitos-grid">
         <div class="ambito-card reveal" data-delay="1">
           <div class="ambito-card__num">01 · Activo</div>
           <svg class="ambito-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M12 2C8 2 4 6 4 10c0 5 8 12 8 12s8-7 8-12c0-4-4-8-8-8z"/><circle cx="12" cy="10" r="3"/>
+            <circle cx="12" cy="12" r="4" fill="currentColor" stroke="none" opacity="0.3"/>
+            <circle cx="12" cy="12" r="7" stroke-dasharray="3 3"/>
+            <circle cx="12" cy="12" r="10" stroke-dasharray="1 4" opacity="0.5"/>
           </svg>
-          <h3 class="ambito-card__title">Medioambiente</h3>
-          <p class="ambito-card__desc">Riesgo hídrico, incendios forestales, vertidos. Datos satelitales e hidrológicos convertidos en herramientas ciudadanas.</p>
+          <h3 class="ambito-card__title">Materia oscura</h3>
+          <p class="ambito-card__desc">El 27% del universo es materia que no emite luz. La detectamos por lentes gravitacionales y su huella en la estructura a gran escala usando datos de Euclid DR1.</p>
         </div>
         <div class="ambito-card reveal" data-delay="2">
           <div class="ambito-card__num">02 · Activo</div>
           <svg class="ambito-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+            <path d="M12 2v20M2 12h20" opacity="0.4"/>
+            <path d="M5 19 Q12 5 19 19" />
+            <circle cx="12" cy="12" r="2.5"/>
           </svg>
-          <h3 class="ambito-card__title">Educación</h3>
-          <p class="ambito-card__desc">Alfabetización de datos, formación en IA y herramientas abiertas. Cursos y recursos para que el conocimiento técnico llegue a todos.</p>
+          <h3 class="ambito-card__title">Energía oscura</h3>
+          <p class="ambito-card__desc">El 68% del universo es una energía que acelera su expansión. Medimos su efecto a través de la geometría cósmica y el crecimiento de estructuras con datos abiertos.</p>
         </div>
-        <div class="ambito-card ambito-card--more reveal" data-delay="3">
-          <div class="ambito-card__num">03–∞ · Próximamente</div>
-          <svg class="ambito-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--muted)">
-            <circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>
+        <div class="ambito-card reveal" data-delay="3">
+          <div class="ambito-card__num">03 · Activo</div>
+          <svg class="ambito-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="5" fill="currentColor" stroke="none"/>
+            <ellipse cx="12" cy="12" rx="10" ry="3.5" transform="rotate(-25 12 12)"/>
           </svg>
-          <h3 class="ambito-card__title">Salud · Energía<br>y más por definir</h3>
-          <p class="ambito-card__desc">La plataforma está diseñada para crecer. Cualquier dominio donde los datos abiertos puedan generar impacto social real tiene cabida.</p>
+          <h3 class="ambito-card__title">Agujeros negros</h3>
+          <p class="ambito-card__desc">Los quásares y agujeros negros supermasivos son laboratorios naturales de gravedad extrema. Los identificamos en los catálogos de Euclid DR1 y estudiamos su entorno.</p>
         </div>
       </div>
     </div>
@@ -143,40 +161,40 @@
       <div class="section__header">
         <div>
           <p class="section__eyebrow">003 · Proyectos</p>
-          <h2 class="section__title">Lo que estamos<br>construyendo ahora</h2>
+          <h2 class="section__title">Lo que estamos<br>explorando ahora</h2>
         </div>
-        <div class="section__meta">Nodo Málaga<br>Andalucía, España</div>
+        <div class="section__meta">Basado en Euclid DR1<br>ESA · Noviembre 2026</div>
       </div>
       <div class="projects-grid">
         <div class="project-card reveal" data-delay="1">
-          <div class="project-card__id">P2 <span class="project-card__status status--active">En curso</span></div>
-          <h3 class="project-card__title">Dashboard Riesgo Hídrico Málaga</h3>
-          <p class="project-card__desc">Mapa interactivo de zonas de inundación con datos SAIH en tiempo real. 1.035 ARPSIs procesadas. Períodos de retorno 10, 100 y 500 años.</p>
+          <div class="project-card__id">P1 <span class="project-card__status status--active">En curso</span></div>
+          <h3 class="project-card__title">Exploración Euclid DR1</h3>
+          <p class="project-card__desc">Análisis del primer data release público de la misión Euclid: 1.900 deg² de cielo, 900M galaxias, 15.000 candidatas a lentes gravitacionales fuertes (catálogo ECLIPSE).</p>
         </div>
         <div class="project-card reveal" data-delay="2">
-          <div class="project-card__id">P6 <span class="project-card__status status--active">En curso</span></div>
-          <h3 class="project-card__title">Observatorio Incendios Forestales</h3>
-          <p class="project-card__desc">Detección y seguimiento con Sentinel-2, MTG FRP y NASA FIRMS. Zonas piloto: Sierra de las Nieves y Montes de Málaga.</p>
+          <div class="project-card__id">P2 <span class="project-card__status status--active">En curso</span></div>
+          <h3 class="project-card__title">Lentes gravitacionales</h3>
+          <p class="project-card__desc">Identificación y modelado de sistemas de lentes fuertes con múltiples planos fuente. Permiten medir la constante de Hubble y la ecuación de estado de la energía oscura.</p>
         </div>
         <div class="project-card reveal" data-delay="3">
-          <div class="project-card__id">P1 <span class="project-card__status status--planned">Planificado</span></div>
-          <h3 class="project-card__title">Detección Vertidos con IA</h3>
-          <p class="project-card__desc">Identificación automática de vertidos ilegales en ríos mediante análisis de imágenes satelitales Sentinel-2.</p>
+          <div class="project-card__id">P3 <span class="project-card__status status--active">En curso</span></div>
+          <h3 class="project-card__title">Estructura a gran escala</h3>
+          <p class="project-card__desc">Mapeo de la red cósmica (cosmic web) a partir de la distribución 3D de galaxias en Euclid DR1. La materia oscura deja su huella en los filamentos y vacíos.</p>
         </div>
         <div class="project-card reveal" data-delay="1">
-          <div class="project-card__id">P3 <span class="project-card__status status--planned">Planificado</span></div>
-          <h3 class="project-card__title">Análisis Post-DANA</h3>
-          <p class="project-card__desc">Evaluación de daños y modelado de cuencas tras episodios de lluvias extremas. Respuesta en 48h.</p>
+          <div class="project-card__id">P4 <span class="project-card__status status--planned">Planificado</span></div>
+          <h3 class="project-card__title">Catálogo de quásares</h3>
+          <p class="project-card__desc">Identificación de los 60M candidatos a quásares en Euclid DR1. Los agujeros negros supermasivos son trazadores de la estructura del universo temprano.</p>
         </div>
         <div class="project-card reveal" data-delay="2">
           <div class="project-card__id">P5 <span class="project-card__status status--planned">Planificado</span></div>
-          <h3 class="project-card__title">Atlas Vulnerabilidad Hídrica</h3>
-          <p class="project-card__desc">Cartografía de vulnerabilidad hídrica en los 103 municipios del interior de Málaga.</p>
+          <h3 class="project-card__title">Emuladores del espectro de materia</h3>
+          <p class="project-card__desc">Redes neuronales que emulan el espectro de potencia de la materia (matter power spectrum) para cosmologías más allá de ΛCDM, usando datos de Euclid DR1.</p>
         </div>
         <div class="project-card reveal" data-delay="3">
-          <div class="project-card__id">P4 <span class="project-card__status status--research">Investigación</span></div>
-          <h3 class="project-card__title">Gemelo Digital de Cuenca</h3>
-          <p class="project-card__desc">Primer modelo hidrológico abierto para una cuenca del sur de España. Basado en datos SNCZI.</p>
+          <div class="project-card__id">P6 <span class="project-card__status status--research">Investigación</span></div>
+          <h3 class="project-card__title">Visualizador ESASky</h3>
+          <p class="project-card__desc">Herramienta abierta para explorar visualmente los campos de Euclid DR1 en ESASky, con capas de lentes, galaxias y estructura a gran escala.</p>
         </div>
       </div>
     </div>
@@ -193,21 +211,21 @@
       <div class="about" style="margin-top:4rem;">
         <div class="about__sidebar reveal" data-delay="0">
           <p class="about__index">Guadal Open Source</p>
-          <h2 class="about__title">Tecnología<br>al servicio del <em>bien común</em></h2>
+          <h2 class="about__title">Mirando hacia<br>el <em>origen</em></h2>
           <div class="nodos">
-            <div class="nodo"><div class="nodo__dot"></div>Nodo Málaga — Datos ambientales</div>
-            <div class="nodo"><div class="nodo__dot"></div>Nodo Viena — Energía y educación</div>
+            <div class="nodo"><div class="nodo__dot"></div>Nodo Málaga — Cosmología observacional</div>
+            <div class="nodo"><div class="nodo__dot"></div>Nodo Viena — Física de partículas</div>
           </div>
         </div>
         <div class="about__content reveal" data-delay="2">
-          <p class="about__lead">Aplicamos ingeniería de datos e inteligencia artificial a los problemas que más importan, donde los datos abiertos pueden cambiar algo real.</p>
-          <p class="about__body">Guadal Open Source es una plataforma de código abierto con estructura distribuida. Cada nodo opera de forma autónoma en su dominio de especialidad, compartiendo infraestructura, valores y metodología. No somos una startup ni una consultora. Somos una asociación ciudadana que cree que el conocimiento técnico es un bien común.</p>
-          <p class="about__body">Construimos herramientas que los ciudadanos, investigadores y administraciones puedan usar, auditar y mejorar. Todo lo que producimos — código, datos y documentación — se publica bajo licencias libres.</p>
+          <p class="about__lead">Usamos los datos abiertos de las grandes misiones espaciales para responder a las preguntas más antiguas: ¿de qué está hecho el universo y cómo empezó todo?</p>
+          <p class="about__body">Guadal Open Source es una asociación ciudadana de código abierto que explora el cosmos con datos públicos. Trabajamos con el primer data release de la misión Euclid de la ESA, que ha cartografiado más de 1.900 grados cuadrados del cielo extragaláctico con una precisión sin precedentes.</p>
+          <p class="about__body">Nuestro objetivo es contribuer al conocimiento del origen del universo estudiando sus componentes más enigmáticos: la materia oscura, que da forma a las galaxias, la energía oscura, que acelera la expansión, y los agujeros negros, que habitan los centros galácticos. Todo lo que producimos — código, datos y documentación — se publica bajo licencias libres.</p>
           <div class="valores">
             <div class="valor reveal" data-delay="1"><h4 class="valor__title">Código abierto</h4><p class="valor__desc">Todo el software bajo licencia MIT. Sin excepciones.</p></div>
             <div class="valor reveal" data-delay="2"><h4 class="valor__title">Datos libres</h4><p class="valor__desc">Todos los datasets procesados bajo CC BY 4.0.</p></div>
-            <div class="valor reveal" data-delay="3"><h4 class="valor__title">Gobernanza colectiva</h4><p class="valor__desc">Decisiones horizontales. Cada nodo autónomo.</p></div>
-            <div class="valor reveal" data-delay="4"><h4 class="valor__title">Impacto real</h4><p class="valor__desc">Herramientas para personas, no solo para instituciones.</p></div>
+            <div class="valor reveal" data-delay="3"><h4 class="valor__title">Ciencia abierta</h4><p class="valor__desc">Trabajamos con datos públicos de misiones como Euclid (ESA).</p></div>
+            <div class="valor reveal" data-delay="4"><h4 class="valor__title">Divulgación</h4><p class="valor__desc">El conocimiento del cosmos es un bien común de la humanidad.</p></div>
           </div>
         </div>
       </div>
@@ -226,20 +244,33 @@
       </div>
       <div class="blog__featured reveal" data-delay="1">
         <div>
-          <p class="post__eyebrow">Hidrología · P2 · Medioambiente</p>
-          <h3 class="post__title">ARPSIs de Málaga: cartografía de riesgo de inundación con datos abiertos</h3>
-          <p class="post__excerpt">Las Áreas de Riesgo Potencial Significativo de Inundación definen los tramos fluviales donde la probabilidad de inundación supera umbrales críticos según la Directiva 2007/60/CE. Hemos procesado 1.035 registros del SNCZI para construir la base del dashboard de riesgo hídrico.</p>
+          <p class="post__eyebrow">Cosmología · Euclid DR1 · arXiv:2611.16510</p>
+          <h3 class="post__title">Euclid DR1: visión general del primer gran data release de la ESA</h3>
+          <p class="post__excerpt">Más de 2.000 deg² de cielo extragaláctico, un billón de objetos catalogados, 900 millones de galaxias, 15.000 lentes gravitacionales fuertes y 60 millones de quásares. DR1-Foundation es la ventana más profunda jamás obtenida al universo oscuro.</p>
           <div class="post__meta">
-            <span>Mayo 2026</span>
-            <span>Semana 2 · P2-F1</span>
+            <span>Noviembre 2026</span>
+            <span>Euclid Collaboration · Aussel et al.</span>
             <span>Nodo Málaga</span>
           </div>
-          <a href="articulo-arpsis.html" class="post__link">Leer la publicación →</a>
+          <a href="articulo-euclid-dr1-overview.html" class="post__link">Leer la publicación →</a>
         </div>
         <div class="post__visual">
           <canvas id="mini-map"></canvas>
-          <span class="post__visual-label">Provincia de Málaga</span>
-          <span class="post__visual-sub">1.035 ARPSIs · EPSG:25830</span>
+          <span class="post__visual-label">DR1-Foundation</span>
+          <span class="post__visual-sub">2.000+ deg² · ~10⁹ objetos · ESA</span>
+        </div>
+      </div>
+      <div class="blog__secondary reveal" data-delay="2" style="margin-top:3rem; border-top:1px solid var(--rule); padding-top:3rem;">
+        <div>
+          <p class="post__eyebrow">Cosmología · Euclid DR1 · arXiv:2611.17040</p>
+          <h3 class="post__title" style="font-size:1.5rem;">Los surveys de Euclid en DR1: 2.100 deg² cartografiando la red cósmica</h3>
+          <p class="post__excerpt">El Euclid Wide Survey alcanza 2.100 deg² en DR1 (1.900 validados) y los Deep Fields suman 77 deg². Imaging VIS + espectroscopía NISP para el mapa 3D más preciso del universo. EWS-South, EWS-North y los EDS en detalle.</p>
+          <div class="post__meta">
+            <span>Noviembre 2026</span>
+            <span>Euclid Collaboration · Tereno et al.</span>
+            <span>Nodo Málaga</span>
+          </div>
+          <a href="articulo-euclid-dr1-surveys.html" class="post__link">Leer la publicación →</a>
         </div>
       </div>
     </div>
@@ -257,9 +288,10 @@
       <div class="footer__center">
         <svg viewBox="0 0 680 680" xmlns="http://www.w3.org/2000/svg">
           <rect x="140" y="40" width="400" height="400" rx="60" fill="#0F2340"/>
-          <path d="M180 220 Q230 180 280 220 Q330 260 380 220 Q430 180 480 220" fill="none" stroke="#2E6DA4" stroke-width="14" stroke-linecap="round"/>
-          <circle cx="340" cy="168" r="16" fill="#0F6E56"/>
-          <circle cx="340" cy="168" r="7" fill="#1D9E75"/>
+          <circle cx="340" cy="255" r="38" fill="#0A0A14"/>
+          <circle cx="340" cy="255" r="40" fill="none" stroke="#C9A84C" stroke-width="2" opacity="0.8"/>
+          <ellipse cx="340" cy="255" rx="85" ry="22" fill="none" stroke="#C9A84C" stroke-width="1.2" opacity="0.5" transform="rotate(-18 340 255)"/>
+          <circle cx="340" cy="255" r="5" fill="#E8D48B"/>
           <text font-family="Georgia,serif" font-size="52" font-weight="700" fill="white" text-anchor="middle" x="340" y="390" letter-spacing="6">GOS</text>
         </svg>
       </div>

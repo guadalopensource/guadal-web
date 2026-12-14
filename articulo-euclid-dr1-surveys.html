@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Los surveys de Euclid en DR1 — Guadal Open Source</title>
+  <meta name="description" content="El Euclid Wide Survey cubre 2.100 deg² en DR1 (1.900 deg² validados) y los Deep Fields alcanzan 77 deg². Imaging VIS + espectroscopía NISP. arXiv:2611.17040." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Mono:wght@300;400&family=Instrument+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .article { position: relative; z-index: 2; max-width: 720px; margin: 0 auto; padding: 0 2.5rem; }
+    .article__header { padding: 8rem 0 4rem; border-bottom: 1px solid var(--rule); margin-bottom: 4rem; }
+    .article__back { font-family: 'DM Mono', monospace; font-size: .6rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); text-decoration: none; display: inline-flex; align-items: center; gap: .5rem; margin-bottom: 3rem; transition: color .2s; }
+    .article__back:hover { color: var(--gold-light); }
+    .article__eyebrow { font-family: 'DM Mono', monospace; font-size: .58rem; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .article__eyebrow span { color: var(--muted); }
+    .article__title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 300; line-height: 1.12; letter-spacing: -.02em; color: var(--cream); margin-bottom: 2rem; }
+    .article__lead { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 300; font-style: italic; line-height: 1.7; color: var(--cream); margin-bottom: 2rem; opacity: .85; }
+    .article__meta { display: flex; gap: 2rem; flex-wrap: wrap; font-family: 'DM Mono', monospace; font-size: .55rem; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); }
+    .article__body { padding-bottom: 6rem; }
+    .article__body h2 { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 400; color: var(--cream); line-height: 1.2; letter-spacing: -.01em; margin: 3.5rem 0 1.2rem; padding-bottom: .6rem; border-bottom: 1px solid var(--rule); }
+    .article__body h3 { font-family: 'DM Mono', monospace; font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-light); margin: 2.5rem 0 1rem; }
+    .article__body p { font-size: .95rem; line-height: 1.9; color: var(--muted); margin-bottom: 1.4rem; }
+    .article__body p strong { color: var(--cream); font-weight: 500; }
+    .article__body ul { margin: 1rem 0 1.5rem 1.5rem; list-style: none; }
+    .article__body ul li { font-size: .9rem; line-height: 1.8; color: var(--muted); margin-bottom: .5rem; padding-left: 1.2rem; position: relative; }
+    .article__body ul li::before { content: '—'; position: absolute; left: 0; color: var(--purple); font-size: .8rem; }
+    .data-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--rule); margin: 2.5rem 0; }
+    .data-item { padding: 1.8rem 1.5rem; border-right: 1px solid var(--rule); text-align: center; }
+    .data-item:last-child { border-right: none; }
+    .data-item__number { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 300; color: var(--cream); line-height: 1; margin-bottom: .4rem; letter-spacing: -.02em; }
+    .data-item__number em { font-style: normal; color: var(--gold-light); font-size: 1.5rem; }
+    .data-item__label { font-family: 'DM Mono', monospace; font-size: .55rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+    .pullquote { border-left: 3px solid var(--gold); padding: 1.5rem 2rem; margin: 2.5rem 0; background: rgba(201,168,76,.04); }
+    .pullquote p { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-style: italic; color: var(--cream) !important; line-height: 1.65; margin-bottom: .5rem !important; }
+    .pullquote cite { font-family: 'DM Mono', monospace; font-size: .55rem; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); }
+    .tech-note { background: rgba(107,79,160,.06); border: 1px solid var(--rule); padding: 1.5rem 2rem; margin: 2.5rem 0; font-family: 'DM Mono', monospace; font-size: .72rem; line-height: 1.8; color: var(--muted); }
+    .tech-note strong { color: var(--violet); font-weight: 400; }
+    .article__nav { border-top: 1px solid var(--rule); padding: 3rem 0; display: flex; justify-content: space-between; align-items: center; }
+    .article__nav-back { font-family: 'DM Mono', monospace; font-size: .62rem; letter-spacing: .13em; text-transform: uppercase; color: var(--muted); text-decoration: none; display: inline-flex; align-items: center; gap: .5rem; transition: color .2s; }
+    .article__nav-back:hover { color: var(--gold-light); }
+    .article__tag { font-family: 'DM Mono', monospace; font-size: .55rem; letter-spacing: .15em; text-transform: uppercase; color: var(--gold-light); border: 1px solid rgba(201,168,76,.3); padding: .3rem .7rem; }
+    @media (max-width: 600px) { .data-grid { grid-template-columns: 1fr; } .data-item { border-right: none; border-bottom: 1px solid var(--rule); } .data-item:last-child { border-bottom: none; } }
+  </style>
+</head>
+<body>
+<canvas id="wave-canvas"></canvas>
+<nav class="navbar" id="navbar">
+  <a href="/" class="navbar__brand">
+    <svg width="72" height="72" viewBox="0 0 680 680" xmlns="http://www.w3.org/2000/svg">
+      <defs><radialGradient id="navGlow3" cx="50%" cy="42%" r="55%"><stop offset="0%" stop-color="#6B4FA0" stop-opacity="0.8"/><stop offset="100%" stop-color="#0F2340" stop-opacity="1"/></radialGradient></defs>
+      <rect x="140" y="40" width="400" height="400" rx="60" fill="url(#navGlow3)"/>
+      <circle cx="340" cy="255" r="38" fill="#0A0A14"/>
+      <circle cx="340" cy="255" r="40" fill="none" stroke="#C9A84C" stroke-width="2" opacity="0.8"/>
+      <ellipse cx="340" cy="255" rx="85" ry="22" fill="none" stroke="#C9A84C" stroke-width="1.2" opacity="0.5" transform="rotate(-18 340 255)"/>
+      <circle cx="340" cy="255" r="5" fill="#E8D48B"/>
+      <text font-family="Georgia,serif" font-size="52" font-weight="700" fill="white" text-anchor="middle" x="340" y="390" letter-spacing="6">GOS</text>
+    </svg>
+    <span class="navbar__brand-name">Guadal Open Source<small class="navbar__brand-sub">Málaga · Cosmos</small></span>
+  </a>
+  <div class="navbar__links">
+    <a href="/#ambitos" class="navbar__link">Ámbitos</a>
+    <a href="/#proyectos" class="navbar__link">Proyectos</a>
+    <a href="/#sobre-nosotros" class="navbar__link">Nosotros</a>
+    <a href="/#blog" class="navbar__link">Publicaciones</a>
+    <a href="https://github.com/guadalopensource" target="_blank" rel="noopener" class="navbar__cta">GitHub →</a>
+  </div>
+</nav>
+
+<div class="site">
+  <article class="article">
+    <header class="article__header">
+      <a href="/#blog" class="article__back">← Volver a publicaciones</a>
+      <p class="article__eyebrow">Cosmología <span>·</span> Euclid DR1 <span>·</span> arXiv:2611.17040</p>
+      <h1 class="article__title">Los surveys de Euclid en DR1: 2.100 grados cuadrados cartografiando la red cósmica</h1>
+      <p class="article__lead">El Euclid Wide Survey alcanza 2.100 deg² en DR1 —1.900 validados— y los Deep Fields suman 77 deg². Imaging en visible (VIS) y espectroscopía en infrarrojo cercano (NISP) para construir el mapa 3D más preciso del universo.</p>
+      <div class="article__meta">
+        <span>Noviembre 2026</span>
+        <span>Euclid Collaboration · Tereno et al.</span>
+        <span>Euclid Wide Survey · EDS</span>
+      </div>
+    </header>
+
+    <div class="article__body">
+      <p>Euclid es una misión de survey que cartografía progresivamente una amplia área del cielo extragaláctico en bandas visible e infrarrojo cercano. El artículo de <strong>Tereno et al. (2026)</strong> describe en detalle qué cubre cada uno de los surveys de Euclid en el Data Release 1 y cómo se organizan los campos observados.</p>
+
+      <div class="data-grid">
+        <div class="data-item"><div class="data-item__number">2.100<em> deg²</em></div><div class="data-item__label">Euclid Wide Survey (DR1)</div></div>
+        <div class="data-item"><div class="data-item__number">1.900<em> deg²</em></div><div class="data-item__label">Datos validados (nivel alto)</div></div>
+        <div class="data-item"><div class="data-item__number">77<em> deg²</em></div><div class="data-item__label">Euclid Deep Fields</div></div>
+      </div>
+
+      <h2>El Euclid Wide Survey (EWS)</h2>
+      <p>El componente principal de los surveys de Euclid es el <strong>Euclid Wide Survey</strong>, que en DR1 cubre unos <strong>2.100 deg²</strong> repartidos en dos regiones separadas, de las cuales <strong>1.900 deg²</strong> corresponden a datos validados en procesamiento de alto nivel. Se trata de dos bloques irregulares:</p>
+      <ul>
+        <li><strong>EWS-South</strong> — aproximadamente 1.600 deg² en el sur.</li>
+        <li><strong>EWS-North</strong> — aproximadamente 500 deg² en el norte.</li>
+      </ul>
+      <p>Aunque muy extenso, este área representa solo el <strong>14% del objetivo</strong> de los seis años de survey completo (unos 14.000 deg²).</p>
+
+      <h2>Los Euclid Deep Fields (EDS)</h2>
+      <p>Los campos profundos de Euclid alcanzan en DR1 una profundidad considerablemente mayor que el Wide Survey. Ocupan <strong>77 deg²</strong> repartidos en tres regiones: <strong>EDS-South</strong>, <strong>EDS-North</strong> y <strong>EDS-Fornax</strong>. Estos campos son clave para estudios de lentes gravitacionales fuertes, objetos de alto redshift y la estructura fina de la materia oscura.</p>
+
+      <h2>Instrumentos: VIS y NISP</h2>
+      <p>Cada campo observado por Euclid combina dos instrumentos:</p>
+      <ul>
+        <li><strong>VIS</strong> — cámara de imagen en visible (banda I_E), con resolución sub-arcsegundo, para medidas de forma de galaxias (weak lensing).</li>
+        <li><strong>NISP</strong> — espectrofotómetro en infrarrojo cercano (bandas Y_E, J_E, H_E), que proporciona espectros de baja resolución (R~450) y fotometría NIR para estimar redshifts fotométricos (PHZ) de miles de millones de galaxias.</li>
+      </ul>
+
+      <div class="pullquote">
+        <p>"Euclid is a surveying mission that is progressively imaging and spectroscopically mapping a wide area of extragalactic sky in visible and near infrared bands."</p>
+        <cite>— Euclid Collaboration, Tereno et al. 2026, arXiv:2611.17040</cite>
+      </div>
+
+      <h2>Otros campos de DR1</h2>
+      <p>Además del EWS y los EDS, DR1 incluye campos de calibración y programas específicos:</p>
+      <ul>
+        <li><strong>PSF-calibration fields</strong> — para calibrar la función de dispersión del punto.</li>
+        <li><strong>ILS fields</strong> — campos definidos por los Independent Legacy Scientists.</li>
+        <li><strong>WAVES</strong> — parte del Wide-Area VISTA Extragalactic Survey.</li>
+        <li><strong>SSO</strong> — campo cerca de la eclíptica para objetos del Sistema Solar.</li>
+        <li><strong>ECDFS / EDFS / EDFN / EDF-F</strong> — los Deep Fields individuales con sus nombres oficiales.</li>
+      </ul>
+
+      <h2>Relevancia para nuestro proyecto</h2>
+      <p>En Guadal Open Source trabajamos directamente sobre estos campos de DR1. El <strong>EWS-South</strong> es nuestra región prioritaria para la detección de lentes gravitacionales fuertes (catálogo ECLIPSE) y el mapeo de la estructura a gran escala. Los <strong>EDS</strong> nos permiten estudiar la materia oscura en régimen de alto redshift con la profundidad máxima disponible.</p>
+
+      <div class="tech-note">
+        <strong>Referencia:</strong> Euclid Collaboration: I. Tereno et al. 2026, "Euclid Data Release 1 (DR1): The Euclid surveys at DR1", arXiv:2611.17040 [astro-ph.CO]. <strong>Licencia:</strong> CC BY 4.0.
+      </div>
+
+      <h2>Enlaces</h2>
+      <ul>
+        <li>Artículo original: <a href="https://arxiv.org/html/2611.17040v1" target="_blank" rel="noopener" style="color:var(--gold-light);">arxiv.org/html/2611.17040v1</a></li>
+        <li>Visualizador ESASky de Euclid: <a href="https://sky.esa.int/?target=Euclid&search=Euclid" target="_blank" rel="noopener" style="color:var(--gold-light);">sky.esa.int</a></li>
+        <li>Nuestro proyecto de exploración: <a href="https://github.com/guadalopensource/euclid-dr1-exploracion" target="_blank" rel="noopener" style="color:var(--gold-light);">github.com/guadalopensource/euclid-dr1-exploracion</a></li>
+      </ul>
+    </div>
+
+    <nav class="article__nav">
+      <a href="/#blog" class="article__nav-back">← Todas las publicaciones</a>
+      <span class="article__tag">Euclid DR1 · Surveys</span>
+    </nav>
+  </article>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__left"><strong>Guadal Open Source</strong><br>Málaga, Andalucía, España<br>Asociación en proceso de constitución<br>MIT · CC BY 4.0</div>
+      <div class="footer__center"></div>
+      <div class="footer__links">
+        <a href="https://github.com/guadalopensource" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:hola@guadalopensource.org">Email</a>
+        <a href="/#sobre-nosotros">Licencia</a>
+      </div>
+    </div>
+  </footer>
+</div>
+<script src="main.js"></script>
+</body>
+</html>
