@@ -61,19 +61,6 @@ body::after {
   pointer-events: none;
 }
 
-/* ── PARALLAX LOGO FONDO ── */
-#bg-logo {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: min(900px, 90vw);
-  opacity: .06;
-  pointer-events: none;
-  z-index: 1;
-  will-change: transform;
-}
-
 /* ══════════════════════════════
    NAVBAR FIJO
    ══════════════════════════════ */
@@ -550,22 +537,6 @@ body::after {
   margin-bottom: 2rem;
 }
 .about__title em { font-style: italic; color: var(--gold-light); }
-.nodos { display: flex; flex-direction: column; gap: .7rem; margin-top: 2rem; }
-.nodo {
-  font-family: var(--mono);
-  font-size: .6rem;
-  letter-spacing: .12em;
-  color: var(--muted);
-  display: flex;
-  align-items: center;
-  gap: .7rem;
-}
-.nodo__dot {
-  width: 5px; height: 5px;
-  border-radius: 50%;
-  background: var(--purple);
-  flex-shrink: 0;
-}
 .about__lead {
   font-family: var(--serif);
   font-size: 1.5rem;

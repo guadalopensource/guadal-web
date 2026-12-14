@@ -16,26 +16,6 @@
 <!-- Estrellas fondo -->
 <canvas id="wave-canvas"></canvas>
 
-<!-- Logo parallax fondo -->
-<svg id="bg-logo" viewBox="0 0 680 680" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <radialGradient id="bgGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#6B4FA0" stop-opacity="0.6"/>
-      <stop offset="60%" stop-color="#2E1A5E" stop-opacity="0.3"/>
-      <stop offset="100%" stop-color="#0F2340" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <circle cx="340" cy="340" r="260" fill="url(#bgGlow)"/>
-  <circle cx="340" cy="340" r="60" fill="#0A0A14"/>
-  <circle cx="340" cy="340" r="62" fill="none" stroke="#C9A84C" stroke-width="1.5" opacity="0.7"/>
-  <circle cx="340" cy="340" r="75" fill="none" stroke="#6B4FA0" stroke-width="0.8" opacity="0.4"/>
-  <ellipse cx="340" cy="340" rx="160" ry="40" fill="none" stroke="#C9A84C" stroke-width="1" opacity="0.35" transform="rotate(-20 340 340)"/>
-  <ellipse cx="340" cy="340" rx="200" ry="55" fill="none" stroke="#6B4FA0" stroke-width="0.6" opacity="0.2" transform="rotate(-20 340 340)"/>
-  <circle cx="340" cy="340" r="8" fill="#E8D48B"/>
-  <text font-family="Georgia,serif" font-size="52" font-weight="700" fill="white" text-anchor="middle" x="340" y="540" letter-spacing="6">GOS</text>
-  <text font-family="Georgia,serif" font-size="13" fill="#B8A0D8" text-anchor="middle" x="340" y="562" letter-spacing="2">GUADAL OPEN SOURCE</text>
-</svg>
-
 <!-- Barra lateral -->
 <aside class="sidebar">
   <div class="sidebar__line"></div>
@@ -165,36 +145,12 @@
         </div>
         <div class="section__meta">Basado en Euclid DR1<br>ESA · Noviembre 2026</div>
       </div>
-      <div class="projects-grid">
-        <div class="project-card reveal" data-delay="1">
+      <div class="projects-grid" style="grid-template-columns:1fr;">
+        <div class="project-card reveal" data-delay="1" style="border-right:none;border-bottom:none;">
           <div class="project-card__id">P1 <span class="project-card__status status--active">En curso</span></div>
           <h3 class="project-card__title">Exploración Euclid DR1</h3>
-          <p class="project-card__desc">Análisis del primer data release público de la misión Euclid: 1.900 deg² de cielo, 900M galaxias, 15.000 candidatas a lentes gravitacionales fuertes (catálogo ECLIPSE).</p>
-        </div>
-        <div class="project-card reveal" data-delay="2">
-          <div class="project-card__id">P2 <span class="project-card__status status--active">En curso</span></div>
-          <h3 class="project-card__title">Lentes gravitacionales</h3>
-          <p class="project-card__desc">Identificación y modelado de sistemas de lentes fuertes con múltiples planos fuente. Permiten medir la constante de Hubble y la ecuación de estado de la energía oscura.</p>
-        </div>
-        <div class="project-card reveal" data-delay="3">
-          <div class="project-card__id">P3 <span class="project-card__status status--active">En curso</span></div>
-          <h3 class="project-card__title">Estructura a gran escala</h3>
-          <p class="project-card__desc">Mapeo de la red cósmica (cosmic web) a partir de la distribución 3D de galaxias en Euclid DR1. La materia oscura deja su huella en los filamentos y vacíos.</p>
-        </div>
-        <div class="project-card reveal" data-delay="1">
-          <div class="project-card__id">P4 <span class="project-card__status status--planned">Planificado</span></div>
-          <h3 class="project-card__title">Catálogo de quásares</h3>
-          <p class="project-card__desc">Identificación de los 60M candidatos a quásares en Euclid DR1. Los agujeros negros supermasivos son trazadores de la estructura del universo temprano.</p>
-        </div>
-        <div class="project-card reveal" data-delay="2">
-          <div class="project-card__id">P5 <span class="project-card__status status--planned">Planificado</span></div>
-          <h3 class="project-card__title">Emuladores del espectro de materia</h3>
-          <p class="project-card__desc">Redes neuronales que emulan el espectro de potencia de la materia (matter power spectrum) para cosmologías más allá de ΛCDM, usando datos de Euclid DR1.</p>
-        </div>
-        <div class="project-card reveal" data-delay="3">
-          <div class="project-card__id">P6 <span class="project-card__status status--research">Investigación</span></div>
-          <h3 class="project-card__title">Visualizador ESASky</h3>
-          <p class="project-card__desc">Herramienta abierta para explorar visualmente los campos de Euclid DR1 en ESASky, con capas de lentes, galaxias y estructura a gran escala.</p>
+          <p class="project-card__desc">Análisis del primer data release público de la misión Euclid: 2.000+ deg² de cielo, ~10⁹ objetos catalogados, 900M galaxias, 15.000 candidatas a lentes gravitacionales fuertes (catálogo ECLIPSE) y 60M candidatas a quásares.</p>
+          <a href="https://github.com/guadalopensource/euclid-dr1-exploracion" target="_blank" rel="noopener" class="post__link" style="margin-top:1rem;display:inline-flex;">Ver en GitHub →</a>
         </div>
       </div>
     </div>
@@ -212,10 +168,6 @@
         <div class="about__sidebar reveal" data-delay="0">
           <p class="about__index">Guadal Open Source</p>
           <h2 class="about__title">Mirando hacia<br>el <em>origen</em></h2>
-          <div class="nodos">
-            <div class="nodo"><div class="nodo__dot"></div>Nodo Málaga — Cosmología observacional</div>
-            <div class="nodo"><div class="nodo__dot"></div>Nodo Viena — Física de partículas</div>
-          </div>
         </div>
         <div class="about__content reveal" data-delay="2">
           <p class="about__lead">Usamos los datos abiertos de las grandes misiones espaciales para responder a las preguntas más antiguas: ¿de qué está hecho el universo y cómo empezó todo?</p>

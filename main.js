@@ -8,20 +8,6 @@ if (navbar) {
   }, { passive: true });
 }
 
-// ── PARALLAX LOGO DE FONDO ──────────────────
-const bgLogo = document.getElementById('bg-logo');
-if (bgLogo) {
-  let targetY = 0, currentY = 0;
-  window.addEventListener('scroll', () => {
-    targetY = window.scrollY * 0.10;
-  }, { passive: true });
-  (function animateParallax() {
-    currentY += (targetY - currentY) * 0.06;
-    bgLogo.style.transform = `translate(-50%, calc(-50% + ${currentY}px))`;
-    requestAnimationFrame(animateParallax);
-  })();
-}
-
 // ── CAMPO DE ESTRELLAS ───────────────────────
 const canvas = document.getElementById('wave-canvas');
 if (canvas) {
