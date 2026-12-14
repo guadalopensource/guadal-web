@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Los surveys de Euclid en DR1 — Guadal Open Source</title>
-  <meta name="description" content="El Euclid Wide Survey cubre 2.100 deg² en DR1 (1.900 deg² validados) y los Deep Fields alcanzan 77 deg². Imaging VIS + espectroscopía NISP. arXiv:2611.17040." />
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>Euclid DR1: visión general del primer data release — Guadal Open Source</title>
+  <meta name="description" content="El primer data release de la misión Euclid de la ESA: más de 2.000 deg² de cielo, un billón de objetos catalogados, 900M galaxias, 15.000 lentes gravitacionales y 60M quásares. arXiv:2611.16510." />
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Mono:wght@300;400&family=Instrument+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
   <style>
     .article { position: relative; z-index: 2; max-width: 720px; margin: 0 auto; padding: 0 2.5rem; }
     .article__header { padding: 8rem 0 4rem; border-bottom: 1px solid var(--rule); margin-bottom: 4rem; }
@@ -49,10 +49,10 @@
 <body>
 <canvas id="wave-canvas"></canvas>
 <nav class="navbar" id="navbar">
-  <a href="/" class="navbar__brand">
+  <a href="../index.html" class="navbar__brand">
     <svg width="72" height="72" viewBox="0 0 680 680" xmlns="http://www.w3.org/2000/svg">
-      <defs><radialGradient id="navGlow3" cx="50%" cy="42%" r="55%"><stop offset="0%" stop-color="#6B4FA0" stop-opacity="0.8"/><stop offset="100%" stop-color="#0F2340" stop-opacity="1"/></radialGradient></defs>
-      <rect x="140" y="40" width="400" height="400" rx="60" fill="url(#navGlow3)"/>
+      <defs><radialGradient id="navGlow2" cx="50%" cy="42%" r="55%"><stop offset="0%" stop-color="#6B4FA0" stop-opacity="0.8"/><stop offset="100%" stop-color="#0F2340" stop-opacity="1"/></radialGradient></defs>
+      <rect x="140" y="40" width="400" height="400" rx="60" fill="url(#navGlow2)"/>
       <circle cx="340" cy="255" r="38" fill="#0A0A14"/>
       <circle cx="340" cy="255" r="40" fill="none" stroke="#C9A84C" stroke-width="2" opacity="0.8"/>
       <ellipse cx="340" cy="255" rx="85" ry="22" fill="none" stroke="#C9A84C" stroke-width="1.2" opacity="0.5" transform="rotate(-18 340 255)"/>
@@ -62,10 +62,10 @@
     <span class="navbar__brand-name">Guadal Open Source<small class="navbar__brand-sub">Málaga · Cosmos</small></span>
   </a>
   <div class="navbar__links">
-    <a href="/#ambitos" class="navbar__link">Ámbitos</a>
-    <a href="/#proyectos" class="navbar__link">Proyectos</a>
-    <a href="/#sobre-nosotros" class="navbar__link">Nosotros</a>
-    <a href="/#blog" class="navbar__link">Publicaciones</a>
+    <a href="../index.html#ambitos" class="navbar__link">Ámbitos</a>
+    <a href="../index.html#proyectos" class="navbar__link">Proyectos</a>
+    <a href="../index.html#sobre-nosotros" class="navbar__link">Nosotros</a>
+    <a href="../index.html#blog" class="navbar__link">Publicaciones</a>
     <a href="https://github.com/guadalopensource" target="_blank" rel="noopener" class="navbar__cta">GitHub →</a>
   </div>
 </nav>
@@ -73,77 +73,69 @@
 <div class="site">
   <article class="article">
     <header class="article__header">
-      <a href="/#blog" class="article__back">← Volver a publicaciones</a>
-      <p class="article__eyebrow">Cosmología <span>·</span> Euclid DR1 <span>·</span> arXiv:2611.17040</p>
-      <h1 class="article__title">Los surveys de Euclid en DR1: 2.100 grados cuadrados cartografiando la red cósmica</h1>
-      <p class="article__lead">El Euclid Wide Survey alcanza 2.100 deg² en DR1 —1.900 validados— y los Deep Fields suman 77 deg². Imaging en visible (VIS) y espectroscopía en infrarrojo cercano (NISP) para construir el mapa 3D más preciso del universo.</p>
+      <a href="../index.html#blog" class="article__back">← Volver a publicaciones</a>
+      <p class="article__eyebrow">Cosmología <span>·</span> Euclid DR1 <span>·</span> arXiv:2611.16510</p>
+      <h1 class="article__title">Euclid DR1: visión general del primer gran data release de la ESA</h1>
+      <p class="article__lead">Más de 2.000 grados cuadrados de cielo extragaláctico, un billón de objetos catalogados y la ventana más profunda jamás obtenida al universo oscuro. Esto es lo que contiene el Data Release 1 de Euclid.</p>
       <div class="article__meta">
         <span>Noviembre 2026</span>
-        <span>Euclid Collaboration · Tereno et al.</span>
-        <span>Euclid Wide Survey · EDS</span>
+        <span>Euclid Collaboration · Aussel et al.</span>
+        <span>DR1-Foundation</span>
       </div>
     </header>
 
     <div class="article__body">
-      <p>Euclid es una misión de survey que cartografía progresivamente una amplia área del cielo extragaláctico en bandas visible e infrarrojo cercano. El artículo de <strong>Tereno et al. (2026)</strong> describe en detalle qué cubre cada uno de los surveys de Euclid en el Data Release 1 y cómo se organizan los campos observados.</p>
+      <p>El 12 de noviembre de 2026, la Agencia Espacial Europea publicó el <strong>Data Release 1 (DR1)</strong> de la misión Euclid, el primer gran paquete de datos públicos de la misión. El subconjunto inicial, denominado <strong>DR1-Foundation</strong>, contiene imágenes, espectros y catálogos de campos de distinta profundidad que cubren más de <strong>2.000 deg²</strong> de cielo, recogidos durante aproximadamente un año de observaciones (primavera 2024 – primavera 2025).</p>
 
       <div class="data-grid">
-        <div class="data-item"><div class="data-item__number">2.100<em> deg²</em></div><div class="data-item__label">Euclid Wide Survey (DR1)</div></div>
-        <div class="data-item"><div class="data-item__number">1.900<em> deg²</em></div><div class="data-item__label">Datos validados (nivel alto)</div></div>
-        <div class="data-item"><div class="data-item__number">77<em> deg²</em></div><div class="data-item__label">Euclid Deep Fields</div></div>
+        <div class="data-item"><div class="data-item__number">~1<em>·10⁹</em></div><div class="data-item__label">Objetos catalogados</div></div>
+        <div class="data-item"><div class="data-item__number">900<em>M</em></div><div class="data-item__label">Galaxias (PHZ_CLASS=2)</div></div>
+        <div class="data-item"><div class="data-item__number">2.000<em>+</em></div><div class="data-item__label">deg² de cielo (DR1-F)</div></div>
       </div>
 
-      <h2>El Euclid Wide Survey (EWS)</h2>
-      <p>El componente principal de los surveys de Euclid es el <strong>Euclid Wide Survey</strong>, que en DR1 cubre unos <strong>2.100 deg²</strong> repartidos en dos regiones separadas, de las cuales <strong>1.900 deg²</strong> corresponden a datos validados en procesamiento de alto nivel. Se trata de dos bloques irregulares:</p>
-      <ul>
-        <li><strong>EWS-South</strong> — aproximadamente 1.600 deg² en el sur.</li>
-        <li><strong>EWS-North</strong> — aproximadamente 500 deg² en el norte.</li>
-      </ul>
-      <p>Aunque muy extenso, este área representa solo el <strong>14% del objetivo</strong> de los seis años de survey completo (unos 14.000 deg²).</p>
+      <h2>¿Qué es DR1-Foundation?</h2>
+      <p>DR1-Foundation es la primera parte del DR1 y agrupa los datos del <strong>Euclid Wide Survey</strong> (unos 1.900 deg² validados) y de los <strong>Euclid Deep Fields</strong> (77 deg²). Todos los datos fueron reprocesados con la configuración congelada del segmento de tierra (SGS), garantizando máxima homogeneidad. En junio de 2027 se añadirá la parte completa del DR1, que incluirá medidas de shear y productos de Nivel 3 para análisis cosmológicos.</p>
 
-      <h2>Los Euclid Deep Fields (EDS)</h2>
-      <p>Los campos profundos de Euclid alcanzan en DR1 una profundidad considerablemente mayor que el Wide Survey. Ocupan <strong>77 deg²</strong> repartidos en tres regiones: <strong>EDS-South</strong>, <strong>EDS-North</strong> y <strong>EDS-Fornax</strong>. Estos campos son clave para estudios de lentes gravitacionales fuertes, objetos de alto redshift y la estructura fina de la materia oscura.</p>
-
-      <h2>Instrumentos: VIS y NISP</h2>
-      <p>Cada campo observado por Euclid combina dos instrumentos:</p>
+      <h2>Los bloques principales del cielo</h2>
+      <p>El contenido del cielo en DR1 se concentra en dos grandes regiones irregulares del Euclid Wide Survey:</p>
       <ul>
-        <li><strong>VIS</strong> — cámara de imagen en visible (banda I_E), con resolución sub-arcsegundo, para medidas de forma de galaxias (weak lensing).</li>
-        <li><strong>NISP</strong> — espectrofotómetro en infrarrojo cercano (bandas Y_E, J_E, H_E), que proporciona espectros de baja resolución (R~450) y fotometría NIR para estimar redshifts fotométricos (PHZ) de miles de millones de galaxias.</li>
+        <li><strong>EWS-South</strong> — unos 1.600 deg² en el hemisferio sur galáctico.</li>
+        <li><strong>EWS-North</strong> — unos 500 deg² en el hemisferio norte galáctico.</li>
+        <li><strong>Euclid Deep Fields (EDS)</strong> — 77 deg² repartidos en tres campos profundos (South, North, Fornax), que han ganado profundidad considerable desde el Q1.</li>
       </ul>
+
+      <div class="data-grid">
+        <div class="data-item"><div class="data-item__number">15.000<em>+</em></div><div class="data-item__label">Candidatos a lentes fuertes</div></div>
+        <div class="data-item"><div class="data-item__number">60<em>M</em></div><div class="data-item__label">Candidatos a quásares</div></div>
+        <div class="data-item"><div class="data-item__number">160<em>M</em></div><div class="data-item__label">Espectros (NISP)</div></div>
+      </div>
+
+      <h2>¿Por qué importa para la materia y energía oscura?</h2>
+      <p>Euclid fue diseñada para responder a las preguntas fundamentales sobre la <strong>naturaleza de la materia oscura y la energía oscura</strong> mapeando el cielo extragaláctico con una precisión sin precedentes. DR1 proporciona la base de datos sobre la que se construirán los análisis cosmológicos: la distribución 3D de galaxias, las medidas de lente gravitacional débil y fuerte, y los espectros que permiten estimar distancias (redshift) a cientos de millones de objetos.</p>
 
       <div class="pullquote">
-        <p>"Euclid is a surveying mission that is progressively imaging and spectroscopically mapping a wide area of extragalactic sky in visible and near infrared bands."</p>
-        <cite>— Euclid Collaboration, Tereno et al. 2026, arXiv:2611.17040</cite>
+        <p>"DR1-Foundation captura la luz de más de mil millones de objetos y comprende unos 13 meses de observaciones. En ese tiempo, el Euclid Wide Survey cubrió unos 1.900 grados cuadrados de cielo."</p>
+        <cite>— Euclid Collaboration, Aussel et al. 2026, arXiv:2611.16510</cite>
       </div>
 
-      <h2>Otros campos de DR1</h2>
-      <p>Además del EWS y los EDS, DR1 incluye campos de calibración y programas específicos:</p>
-      <ul>
-        <li><strong>PSF-calibration fields</strong> — para calibrar la función de dispersión del punto.</li>
-        <li><strong>ILS fields</strong> — campos definidos por los Independent Legacy Scientists.</li>
-        <li><strong>WAVES</strong> — parte del Wide-Area VISTA Extragalactic Survey.</li>
-        <li><strong>SSO</strong> — campo cerca de la eclíptica para objetos del Sistema Solar.</li>
-        <li><strong>ECDFS / EDFS / EDFN / EDF-F</strong> — los Deep Fields individuales con sus nombres oficiales.</li>
-      </ul>
-
-      <h2>Relevancia para nuestro proyecto</h2>
-      <p>En Guadal Open Source trabajamos directamente sobre estos campos de DR1. El <strong>EWS-South</strong> es nuestra región prioritaria para la detección de lentes gravitacionales fuertes (catálogo ECLIPSE) y el mapeo de la estructura a gran escala. Los <strong>EDS</strong> nos permiten estudiar la materia oscura en régimen de alto redshift con la profundidad máxima disponible.</p>
+      <h2>Acceso a los datos</h2>
+      <p>Todos los datos de DR1 son públicos y accesibles a través del <strong>Euclid Science Archive</strong> de la ESA (<a href="https://www.cosmos.esa.int/web/euclid/data-release-dr1" target="_blank" rel="noopener" style="color:var(--gold-light);">cosmos.esa.int/web/euclid/data-release-dr1</a>). La documentación completa corre a cargo de una serie de artículos científicos publicados junto con este overview, que describen el procesamiento y los productos de datos.</p>
 
       <div class="tech-note">
-        <strong>Referencia:</strong> Euclid Collaboration: I. Tereno et al. 2026, "Euclid Data Release 1 (DR1): The Euclid surveys at DR1", arXiv:2611.17040 [astro-ph.CO]. <strong>Licencia:</strong> CC BY 4.0.
+        <strong>Referencia:</strong> Euclid Collaboration: H. Aussel et al. 2026, "Euclid First Data Release 1 (DR1) — Data release overview", arXiv:2611.16510 [astro-ph.CO]. <strong>Licencia:</strong> CC BY 4.0.
       </div>
 
       <h2>Enlaces</h2>
       <ul>
-        <li>Artículo original: <a href="https://arxiv.org/html/2611.17040v1" target="_blank" rel="noopener" style="color:var(--gold-light);">arxiv.org/html/2611.17040v1</a></li>
-        <li>Visualizador ESASky de Euclid: <a href="https://sky.esa.int/?target=Euclid&search=Euclid" target="_blank" rel="noopener" style="color:var(--gold-light);">sky.esa.int</a></li>
+        <li>Artículo original: <a href="https://arxiv.org/html/2611.16510v1" target="_blank" rel="noopener" style="color:var(--gold-light);">arxiv.org/html/2611.16510v1</a></li>
+        <li>Euclid DR1 en ESA COSMOS: <a href="https://www.cosmos.esa.int/web/euclid/data-release-dr1" target="_blank" rel="noopener" style="color:var(--gold-light);">cosmos.esa.int/web/euclid/data-release-dr1</a></li>
         <li>Nuestro proyecto de exploración: <a href="https://github.com/guadalopensource/euclid-dr1-exploracion" target="_blank" rel="noopener" style="color:var(--gold-light);">github.com/guadalopensource/euclid-dr1-exploracion</a></li>
       </ul>
     </div>
 
     <nav class="article__nav">
-      <a href="/#blog" class="article__nav-back">← Todas las publicaciones</a>
-      <span class="article__tag">Euclid DR1 · Surveys</span>
+      <a href="../index.html#blog" class="article__nav-back">← Todas las publicaciones</a>
+      <span class="article__tag">Euclid DR1 · Overview</span>
     </nav>
   </article>
 
@@ -154,11 +146,11 @@
       <div class="footer__links">
         <a href="https://github.com/guadalopensource" target="_blank" rel="noopener">GitHub</a>
         <a href="mailto:hola@guadalopensource.org">Email</a>
-        <a href="/#sobre-nosotros">Licencia</a>
+        <a href="../index.html#sobre-nosotros">Licencia</a>
       </div>
     </div>
   </footer>
 </div>
-<script src="main.js"></script>
+<script src="../assets/js/main.js"></script>
 </body>
 </html>
